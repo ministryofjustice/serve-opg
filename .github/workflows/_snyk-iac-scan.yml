@@ -41,7 +41,7 @@ jobs:
           role-duration-seconds: 900
           role-session-name: ga-ecr-pull-serve
 
-      - uses: aws-actions/amazon-ecr-login@03f1aad4c6c7ffd436567f42f9384779290529bd # v2.1.7
+      - uses: aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783 # v2.2.0
         id: login-ecr
         with:
           registries: ${{ vars.MANAGEMENT_ACCOUNT }}
@@ -57,7 +57,7 @@ jobs:
           snyk_policy_path: "${{ matrix.terraform_configuration_path }}.snyk"
 
       - name: Upload Snyk IaC results to GitHub Security tab
-        uses: github/codeql-action/upload-sarif@87557b9c84dde89fdd9b10e88954ac2f4248e463 # v4.36.1
+        uses: github/codeql-action/upload-sarif@8aad20d150bbac5944a9f9d289da16a4b0d87c1e # v4.36.2
         if: always()
         with:
           category: "IaC-${{matrix.name}}"
