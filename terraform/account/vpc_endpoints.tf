@@ -322,23 +322,15 @@ data "aws_iam_policy_document" "dynamodb_endpoint" {
 
     principals {
       type        = "AWS"
-      identifiers = ["arn:aws:iam::${data.aws_caller_identity.current.account_id}:root"]
+      identifiers = ["*"]
     }
 
     actions = [
-      "dynamodb:GetItem",
-      "dynamodb:PutItem",
-      "dynamodb:UpdateItem",
-      "dynamodb:DeleteItem",
-      "dynamodb:Query",
-      "dynamodb:Scan",
-      "dynamodb:BatchGetItem",
-      "dynamodb:BatchWriteItem",
-      "dynamodb:DescribeTable"
+      "*"
     ]
 
     resources = [
-      "arn:aws:dynamodb:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:table/*"
+      "*"
     ]
   }
 }
@@ -383,9 +375,9 @@ data "aws_iam_policy_document" "s3_endpoint" {
       identifiers = ["*"]
     }
     actions = [
-      "s3:CopyObject",
-      "s3:List*",
-      "s3:Get*"
+      "s3:GetObject",
+      "s3:PutObject",
+      "s3:ListBucket"
     ]
     resources = [
       "arn:aws:s3:::opg-backoffice-public-api-*",
