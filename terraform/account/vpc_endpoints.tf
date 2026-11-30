@@ -376,6 +376,24 @@ data "aws_iam_policy_document" "s3_endpoint" {
   }
 
   statement {
+    sid    = "AllowSiriusS3"
+    effect = "Allow"
+    principals {
+      type        = "*"
+      identifiers = ["*"]
+    }
+    actions = [
+      "s3:CopyObject",
+      "s3:List*",
+      "s3:Get*"
+    ]
+    resources = [
+      "arn:aws:s3:::opg-backoffice-public-api-*",
+      "arn:aws:s3:::opg-backoffice-public-api-*/*"
+    ]
+  }
+
+  statement {
     sid    = "AllowApprovedBuckets"
     effect = "Allow"
 
