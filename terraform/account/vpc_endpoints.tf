@@ -376,6 +376,45 @@ data "aws_iam_policy_document" "s3_endpoint" {
   }
 
   statement {
+    sid    = "AllowSiriusS3"
+    effect = "Allow"
+    principals {
+      type        = "*"
+      identifiers = ["*"]
+    }
+    actions = [
+      "s3:CopyObject",
+      "s3:List*",
+      "s3:Get*"
+    ]
+    resources = [
+      "arn:aws:s3:::opg-backoffice-public-api-*",
+      "arn:aws:s3:::opg-backoffice-public-api-*/*"
+    ]
+  }
+
+  statement {
+    sid    = "AllowDelete"
+    effect = "Allow"
+
+    principals {
+      type        = "*"
+      identifiers = ["*"]
+    }
+
+    actions = [
+      "s3:DeleteObject"
+    ]
+
+    resources = [
+      "arn:aws:s3:::*serve-opg.opg.digital",
+      "arn:aws:s3:::*serve-opg.opg.digital/*",
+      "arn:aws:s3:::*.orchestration.serve.opg.digital",
+      "arn:aws:s3:::*.orchestration.serve.opg.digital/*",
+    ]
+  }
+
+  statement {
     sid    = "AllowApprovedBuckets"
     effect = "Allow"
 
@@ -392,6 +431,7 @@ data "aws_iam_policy_document" "s3_endpoint" {
       "s3:Create*",
       "s3:AbortMultipartUpload",
       "s3:Upload*",
+      "s3:DeleteObject"
     ]
 
     resources = [
