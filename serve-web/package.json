@@ -44,6 +44,6 @@
     "testRegex": "\\.test\\.js$"
   },
   "dependencies": {
-    "ws": "8.21"
+    "ws": "8.23"
   }
 }
