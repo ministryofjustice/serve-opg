@@ -45,9 +45,9 @@ jobs:
             persist-credentials: false
 
       - name: Install uv
-        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
         with:
-          version: "0.13.6"
+          version: "0.13.7"
           enable-cache: true
 
       - name: Install dependencies
@@ -96,7 +96,7 @@ jobs:
           SUITE: ${{ inputs.suite }}
         run: |
           docker compose run --rm --entrypoint="composer install --prefer-dist --no-interaction --no-scripts --optimize-autoloader" behat
-          docker compose run --rm --env APP_VERSION --env BEHAT_PARAMS --env ENVIRONMENT_NAME --env SIRIUS_S3_BUCKET_NAME behat ${SUITE}
+          docker compose run --rm -v /tmp/behat:/tmp/behat --env APP_VERSION --env BEHAT_PARAMS --env ENVIRONMENT_NAME --env SIRIUS_S3_BUCKET_NAME behat ${SUITE}
         working-directory: ./serve-web
 
       - name: Archive Test Output

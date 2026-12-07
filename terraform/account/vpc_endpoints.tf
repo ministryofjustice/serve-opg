@@ -319,27 +319,12 @@ data "aws_iam_policy_document" "dynamodb_endpoint" {
   statement {
     sid    = "AllowDynamoDBFromThisAccount"
     effect = "Allow"
-
     principals {
       type        = "AWS"
-      identifiers = ["arn:aws:iam::${data.aws_caller_identity.current.account_id}:root"]
+      identifiers = ["*"]
     }
-
-    actions = [
-      "dynamodb:GetItem",
-      "dynamodb:PutItem",
-      "dynamodb:UpdateItem",
-      "dynamodb:DeleteItem",
-      "dynamodb:Query",
-      "dynamodb:Scan",
-      "dynamodb:BatchGetItem",
-      "dynamodb:BatchWriteItem",
-      "dynamodb:DescribeTable"
-    ]
-
-    resources = [
-      "arn:aws:dynamodb:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:table/*"
-    ]
+    actions   = ["dynamodb:*"]
+    resources = ["*"]
   }
 }
 
@@ -376,6 +361,45 @@ data "aws_iam_policy_document" "s3_endpoint" {
   }
 
   statement {
+    sid    = "AllowSiriusS3"
+    effect = "Allow"
+    principals {
+      type        = "*"
+      identifiers = ["*"]
+    }
+    actions = [
+      "s3:GetObject",
+      "s3:PutObject",
+      "s3:ListBucket"
+    ]
+    resources = [
+      "arn:aws:s3:::opg-backoffice-public-api-*",
+      "arn:aws:s3:::opg-backoffice-public-api-*/*"
+    ]
+  }
+
+  statement {
+    sid    = "AllowDelete"
+    effect = "Allow"
+
+    principals {
+      type        = "*"
+      identifiers = ["*"]
+    }
+
+    actions = [
+      "s3:DeleteObject"
+    ]
+
+    resources = [
+      "arn:aws:s3:::*serve-opg.opg.digital",
+      "arn:aws:s3:::*serve-opg.opg.digital/*",
+      "arn:aws:s3:::*.orchestration.serve.opg.digital",
+      "arn:aws:s3:::*.orchestration.serve.opg.digital/*",
+    ]
+  }
+
+  statement {
     sid    = "AllowApprovedBuckets"
     effect = "Allow"
 
@@ -392,6 +416,7 @@ data "aws_iam_policy_document" "s3_endpoint" {
       "s3:Create*",
       "s3:AbortMultipartUpload",
       "s3:Upload*",
+      "s3:DeleteObject"
     ]
 
     resources = [
