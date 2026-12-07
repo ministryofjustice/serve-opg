@@ -215,7 +215,8 @@ jobs:
       - name: Check failure status
         run: |
           echo ${{ needs.behat_branch_environment.result }}
-          if [ "${{ needs.behat_branch_environment.result }}" != "success" ] && [ "${{ needs.behat_branch_environment.result }}" != "skipped" ]; then
+
+          if [ "${{ needs.behat_branch_environment.result }}" != "success" ]; then
             echo "❌ Behat branch environment failed"
             exit 1
           fi
