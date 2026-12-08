@@ -23,6 +23,14 @@ DEFAULT_LOGS = {
 }
 
 
+ACCOUNTS = {
+    "933639921819": "production",
+    "540070264006": "preproduction",
+    "705467933182": "development",
+}
+
+
+
 def normalise_alarm_name(alarm_name):
     return "-".join(part for part in alarm_name.split("-") if not part.isdigit())
 
@@ -45,12 +53,15 @@ def get_alert_configuration(alarm_name):
     return max(matches, key=lambda configuration: len(configuration["name"]), default={})
 
 
-def get_environment(alarm_name, configuration):
+def get_environment(alarm_name, account, configuration):
     environment_position = configuration.get("environment_position", 0)
     alarm_name_parts = alarm_name.split("-")
 
     if environment_position >= len(alarm_name_parts):
         return "unknown"
+
+    if alarm_name_parts[environment_position] == "CIS":
+        return f"Serve-{ACCOUNTS[account]}"
 
     return alarm_name_parts[environment_position]
 
@@ -133,7 +144,8 @@ def create_link(label, url):
 def alarm_message(message, region):
     alarm_name = message.get("AlarmName", "Unknown alarm")
     configuration = get_alert_configuration(alarm_name)
-    environment = get_environment(alarm_name, configuration)
+    account = message.get("AWSAccountId", "Unknown")
+    environment = get_environment(alarm_name, account, configuration)
 
     title = configuration.get("title", alarm_name)
     description = configuration.get(
