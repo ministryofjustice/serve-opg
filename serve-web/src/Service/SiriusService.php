@@ -160,7 +160,7 @@ class SiriusService
     public function ping(): bool
     {
         try {
-            $this->httpClient->get('health-check/service-status', ['connect_timeout' => 3.14]);
+            $this->httpClient->get('health-check/service', ['connect_timeout' => 3.14]);
 
             return true;
         } catch (ClientException $e) {
