@@ -47,17 +47,22 @@ RUN apk add --no-cache fcgi
 #force upgrade packages
 RUN apk update && apk upgrade
 
-#COMPOSER
-RUN php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
-RUN php composer-setup.php --version=2.10.3
-RUN php -r "unlink('composer-setup.php');"
-RUN mv composer.phar /usr/local/bin/composer
-
 WORKDIR /var/www
 
-RUN mkdir -p tmp/screenshots
-
 COPY serve-web/ /var/www/
+
+RUN mkdir -p tmp/screenshots && \
+  rm -Rf /var/www/var/cache/* && \
+  rm -Rf /var/www/var/log/*
+
+#COMPOSER
+RUN cd /var/www && \
+  php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');" && \
+  php composer-setup.php --version=2.10.3 && \
+  php -r "unlink('composer-setup.php');" && \
+  chmod +x ./composer.phar && \
+  ./composer.phar install --no-interaction --optimize-autoloader && \
+  rm ./composer.phar
 
 COPY serve-web/docker/app/serve-opg.ini /usr/local/etc/php/conf.d/
 COPY serve-web/docker/app/www.conf /usr/local/etc/php-fpm.d/www.conf
