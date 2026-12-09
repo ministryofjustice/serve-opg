@@ -11,5 +11,5 @@
 !composer.*
 !symfony.lock
 !vendor
-!phpunit.xml.dist
+!phpunit.xml
 !tests
