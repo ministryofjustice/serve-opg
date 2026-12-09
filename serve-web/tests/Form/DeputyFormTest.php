@@ -1,15 +1,21 @@
 <?php
 
+declare(strict_types=1);
+
+namespace App\Tests\Form;
+
 use App\Entity\Deputy;
 use App\Form\DeputyForm;
 use App\TestHelpers\OrderTestHelper;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use Symfony\Component\Form\Test\TypeTestCase;
 
+#[AllowMockObjectsWithoutExpectations]
 class DeputyFormTest extends TypeTestCase
 {
     public function testSubmitValidData(): void
     {
-        $timeNow = new DateTime('now');
+        $timeNow = new \DateTime('now');
 
         $formData = [
             'deputyType' => 'LAY',
@@ -26,15 +32,15 @@ class DeputyFormTest extends TypeTestCase
             'addressPostcode' => 'SW1A 2AA',
         ];
 
-        $model = new Deputy(OrderTestHelper::generateOrder('2016-01-01', '2016-01-02', '16472847', 'HW', $timeNow->format('Y-m-d'), 123));
+        $model = new Deputy(OrderTestHelper::generateOrder('2016-01-01', '2016-01-02', '16472847', 'HW', $timeNow->format('Y-m-d'), '123'));
 
         $form = $this->factory->create(DeputyForm::class, $model, ['deputyType' => 'LAY']);
 
-        $expected = new Deputy(OrderTestHelper::generateOrder('2016-01-01', '2016-01-02', '16472847', 'HW', $timeNow->format('Y-m-d'), 123));
+        $expected = new Deputy(OrderTestHelper::generateOrder('2016-01-01', '2016-01-02', '16472847', 'HW', $timeNow->format('Y-m-d'), '123'));
         $expected->setDeputyType('LAY');
         $expected->setForename('John');
         $expected->setSurname('Doe');
-        $expected->setDateOfBirth(new DateTime('01-01-1990'));
+        $expected->setDateOfBirth(new \DateTime('01-01-1990'));
         $expected->setEmailAddress('email@example.org');
         $expected->setAddressLine1('10 Downing Street');
         $expected->setAddressTown('London');

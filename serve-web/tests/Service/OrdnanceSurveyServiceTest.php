@@ -1,6 +1,8 @@
 <?php
 
-namespace tests\Service;
+declare(strict_types=1);
+
+namespace App\Tests\Service;
 
 use App\Service\AddressLookup\OrdnanceSurvey;
 use GuzzleHttp\Client;

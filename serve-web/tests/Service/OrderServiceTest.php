@@ -11,7 +11,6 @@ use App\Repository\OrderRepository;
 use App\Service\DocumentReaderService;
 use App\Service\OrderService;
 use App\Service\SiriusService;
-use App\TestHelpers\FileTestHelper;
 use App\TestHelpers\OrderTestHelper;
 use Doctrine\ORM\EntityManager;
 use Prophecy\PhpUnit\ProphecyTrait;
