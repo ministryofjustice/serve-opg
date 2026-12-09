@@ -23,7 +23,7 @@ class DeputyTest extends TestCase
         $deputy->setAddressTown('');
         $deputy->setAddressPostcode('');
 
-        $validator = Validation::createValidatorBuilder()->enableAnnotationMapping(true)->getValidator();
+        $validator = Validation::createValidatorBuilder()->enableAttributeMapping()->getValidator();
         $errors = $validator->validate($deputy);
 
         $this->assertEquals(6, count($errors));

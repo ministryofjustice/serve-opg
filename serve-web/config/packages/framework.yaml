@@ -1,7 +1,10 @@
 framework:
-    translator:      { fallback: "en" }
-    secret:          '%env(APP_SECRET)%'
-    form:            ~
+    handle_all_throwables: true
+    php_errors:
+        log: true
+    translator: { fallback: "en" }
+    secret: '%env(APP_SECRET)%'
+    form: ~
     csrf_protection: ~
     validation:
         enabled: true
@@ -17,12 +20,13 @@ framework:
         gc_divisor: 100
         # session timeout (when GC kicks in)
         gc_maxlifetime: 3900
-        # true:  cookie won't be accessible by Javascript, safer for XSS
+        # true: cookie won't be accessible by Javascript, safer for XSS
         cookie_httponly: true
         # set to true when moved to HTTPS
         cookie_secure: false
+        cookie_samesite: lax
         storage_factory_id: session.storage.factory.native
-    fragments:       ~
+    fragments: ~
     http_method_override: true
     serializer:
         enable_attributes: true
