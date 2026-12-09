@@ -9,7 +9,7 @@ use App\Tests\ApiWebTestCase;
 class PostcodeControllerTest extends ApiWebTestCase
 {
     // this test doesn't actually send a request to Ordnance Survey's API, as that could cause problems for us...
-    public function testRequest()
+    public function testRequest(): void
     {
         $this->persistEntity($this->getUserTestHelper()->createAdminUser('admin@digital.justice.gov.uk', $this->behatPassword));
 

@@ -4,8 +4,7 @@
     xsi:noNamespaceSchemaLocation="./vendor/phpunit/phpunit/phpunit.xsd"
     colors="true"
     bootstrap="config/bootstrap.php"
-    displayDetailsOnAllIssues="true"
-    stopOnError="true">
+    displayDetailsOnAllIssues="true">
   <source ignoreSuppressionOfDeprecations="true">
     <include>
       <directory>src</directory>

@@ -64,7 +64,7 @@ class UserProviderTest extends MockeryTestCase
             ->getMock();
     }
 
-    public function testEmptyConfigLoadExistingUser()
+    public function testEmptyConfigLoadExistingUser(): void
     {
         $sut = new UserProvider($this->em);
 
@@ -73,7 +73,7 @@ class UserProviderTest extends MockeryTestCase
         $this->assertEquals($this->user, $sut->loadUserByIdentifier($this->userName));
     }
 
-    public function testEmptyConfigLoadMissingUserThrowsException()
+    public function testEmptyConfigLoadMissingUserThrowsException(): void
     {
         $sut = new UserProvider($this->em);
 

@@ -5,7 +5,7 @@ framework:
     csrf_protection: ~
     validation:
         enabled: true
-        enable_annotations: true
+        enable_attributes: true
         email_validation_mode: strict
     default_locale:  "en"
     session:
@@ -25,7 +25,7 @@ framework:
     fragments:       ~
     http_method_override: true
     serializer:
-        enable_annotations: true
+        enable_attributes: true
 when@test:
     framework:
         test: true

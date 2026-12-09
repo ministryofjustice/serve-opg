@@ -11,7 +11,7 @@ use Symfony\Component\HttpFoundation\Request;
 
 class CaseControllerTest extends ApiWebTestCase
 {
-    public function testOrdersToBeServedShowsOldestFiftyOrders()
+    public function testOrdersToBeServedShowsOldestFiftyOrders(): void
     {
         $em = $this->getEntityManager();
         $orders = OrderTestHelper::generateOrders(51, false);
@@ -36,7 +36,7 @@ class CaseControllerTest extends ApiWebTestCase
         self::assertStringNotContainsString($mostRecentOrder->getIssuedAt()->format('j M Y'), $tableBody->html());
     }
 
-    public function testServedOrdersShowsFiftyMostRecentOrders()
+    public function testServedOrdersShowsFiftyMostRecentOrders(): void
     {
         $em = $this->getEntityManager();
         $orders = OrderTestHelper::generateOrders(51, true);

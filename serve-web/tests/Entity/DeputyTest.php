@@ -11,7 +11,7 @@ use Symfony\Component\Validator\Validation;
 
 class DeputyTest extends TestCase
 {
-    public function testDeputyBlankFields()
+    public function testDeputyBlankFields(): void
     {
         $timeNow = new \DateTime('now');
 

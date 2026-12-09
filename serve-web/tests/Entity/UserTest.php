@@ -6,6 +6,7 @@ namespace App\Tests\Entity;
 
 use App\Entity\User;
 use App\Tests\ApiWebTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class UserTest extends ApiWebTestCase
 {
@@ -14,7 +15,7 @@ class UserTest extends ApiWebTestCase
         parent::setUp();
     }
 
-    public function testCreatedAtIsAddedOnPersist()
+    public function testCreatedAtIsAddedOnPersist(): void
     {
         $user = $this->createTestUser('atest@user.com', $this->behatPassword);
 
@@ -24,7 +25,7 @@ class UserTest extends ApiWebTestCase
         self::assertInstanceOf(\DateTime::class, $user->getCreatedAt());
     }
 
-    public function testSettingRolesRetainsRoleUser()
+    public function testSettingRolesRetainsRoleUser(): void
     {
         $user = $this->createTestUser('atest@user.com', $this->behatPassword);
         $user->setRoles(['SOME_ROLE_HERE', 'SOME_OTHER_ROLE']);
@@ -34,10 +35,8 @@ class UserTest extends ApiWebTestCase
         }
     }
 
-    /**
-     * @dataProvider userFullNameTestProvider
-     */
-    public function testFullNameReturnsSomething($firstName, $lastName, $expected)
+    #[DataProvider('userFullNameTestProvider')]
+    public function testFullNameReturnsSomething($firstName, $lastName, $expected): void
     {
         $email = 'test@user.com';
         $user = new User($email);
@@ -47,7 +46,7 @@ class UserTest extends ApiWebTestCase
         self::assertEquals($expected, $user->getFullName());
     }
 
-    public function userFullNameTestProvider()
+    public static function userFullNameTestProvider(): array
     {
         return [
             'userWithNoName' => ['', '', 'test@user.com'],

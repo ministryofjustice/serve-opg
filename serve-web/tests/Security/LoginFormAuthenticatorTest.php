@@ -77,7 +77,7 @@ class LoginFormAuthenticatorTest extends TestCase
                 5,
                 100,
                 200,
-                self::isType('int')
+                self::isInt()
             )
             ->willReturn(200);
 
@@ -125,7 +125,7 @@ class LoginFormAuthenticatorTest extends TestCase
                 5,
                 100,
                 200,
-                self::isType('int')
+                self::isInt()
             )
             ->willReturn(false);
 
@@ -185,7 +185,7 @@ class LoginFormAuthenticatorTest extends TestCase
         $session->expects(self::once())->method('get')->with(SecurityRequestAttributes::LAST_USERNAME)->willReturn($email);
         $session->expects(self::once())->method('set')->with(SecurityRequestAttributes::AUTHENTICATION_ERROR, $exception);
 
-        $this->storage->expects(self::once())->method('storeAttempt')->with($email, self::isType('int'));
+        $this->storage->expects(self::once())->method('storeAttempt')->with($email, self::isInt());
         $this->urlGenerator->expects(self::once())->method('generate')->with('app_login')->willReturn('/login');
 
         $response = $sut->onAuthenticationFailure($request, $exception);

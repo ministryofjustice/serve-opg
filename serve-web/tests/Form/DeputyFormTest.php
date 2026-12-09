@@ -7,7 +7,7 @@ use Symfony\Component\Form\Test\TypeTestCase;
 
 class DeputyFormTest extends TypeTestCase
 {
-    public function testSubmitValidData()
+    public function testSubmitValidData(): void
     {
         $timeNow = new DateTime('now');
 

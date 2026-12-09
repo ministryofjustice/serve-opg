@@ -7,6 +7,7 @@ namespace App\Tests\Controller;
 use App\Entity\User;
 use App\Service\NotifyClientMock;
 use App\Tests\ApiWebTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Component\DomCrawler\Crawler;
 use Symfony\Component\HttpFoundation\Request;
@@ -34,7 +35,7 @@ class UserControllerTest extends ApiWebTestCase
         );
     }
 
-    public function adminURLProvider(): array
+    public static function adminURLProvider(): array
     {
         return [
             ['/users'],
@@ -46,9 +47,7 @@ class UserControllerTest extends ApiWebTestCase
         ];
     }
 
-    /**
-     * @dataProvider adminURLProvider
-     */
+    #[DataProvider('adminURLProvider')]
     public function testAdminUrlsRequireRole(string $url): void
     {
         $user = $this->persistEntity($this->createTestUser('user@digital.justice.gov.uk', $this->behatPassword));
@@ -373,7 +372,7 @@ class UserControllerTest extends ApiWebTestCase
         self::assertEquals('Activation email could not be sent', $flashBag->get('error')[0]);
     }
 
-    public function passwordResetData(): array
+    public static function passwordResetData(): array
     {
         return [
             [null, 'Set your password', 'To set your password,'],
@@ -381,9 +380,7 @@ class UserControllerTest extends ApiWebTestCase
         ];
     }
 
-    /**
-     * @dataProvider passwordResetData
-     */
+    #[DataProvider('passwordResetData')]
     public function testPasswordResetChangesContent($lastLoginAt, $expectedTitle, $expectedContent): void
     {
         $token = uniqid();
