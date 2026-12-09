@@ -58,7 +58,7 @@ RUN mkdir -p tmp/screenshots && \
 #COMPOSER
 RUN cd /var/www && \
   php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');" && \
-  php composer-setup.php --version=2.10.3 && \
+  php composer-setup.php --version=2.11.0 && \
   php -r "unlink('composer-setup.php');" && \
   chmod +x ./composer.phar && \
   ./composer.phar install --no-interaction --optimize-autoloader && \
