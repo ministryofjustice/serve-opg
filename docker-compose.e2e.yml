@@ -8,3 +8,7 @@ services:
       APP_ENV: 'prod'
       DC_BEHAT_CONTROLLER_ENABLED: 1
       SYMFONY_DEPRECATIONS_HELPER: disabled
+
+  behat:
+    volumes:
+      - ./serve-web:/var/www
