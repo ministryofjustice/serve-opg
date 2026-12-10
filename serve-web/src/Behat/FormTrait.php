@@ -35,8 +35,8 @@ trait FormTrait
 
         $errorRegions = $this->getSession()->getPage()->findAll('css', '.govuk-form-group--error');
         foreach ($errorRegions as $errorRegion) {
-            $elementsWithErros = $errorRegion->findAll('xpath', "//*[name()='input' or name()='textarea' or name()='select']");
-            foreach ($elementsWithErros as $elementWithError) {
+            $elementsWithErrors = $errorRegion->findAll('xpath', "//*[name()='input' or name()='textarea' or name()='select']");
+            foreach ($elementsWithErrors as $elementWithError) {
                 /* @var $found NodeElement */
                 $ret[] = $elementWithError->getAttribute('id');
             }
@@ -56,6 +56,7 @@ trait FormTrait
         $foundIdsWithErrors = $this->getElementsIdsWithValidationErrors();
 
         $fields = array_keys($table->getRowsHash());
+
         $untriggeredField = array_diff($fields, $foundIdsWithErrors);
         $unexpectedFields = array_diff($foundIdsWithErrors, $fields);
 
