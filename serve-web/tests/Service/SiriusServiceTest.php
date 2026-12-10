@@ -51,7 +51,7 @@ class SiriusServiceTest extends MockeryTestCase
 
     public function testPingSuccess(): void
     {
-        $this->mockHttpClient->get('health-check/service-status', Argument::cetera())->shouldBeCalled()->willReturn(new Response());
+        $this->mockHttpClient->get('health-check/service', Argument::cetera())->shouldBeCalled()->willReturn(new Response());
 
         $this->sut = new SiriusService(
             $this->mockHttpClient->reveal(),
@@ -69,7 +69,7 @@ class SiriusServiceTest extends MockeryTestCase
 
     public function testPingFailure(): void
     {
-        $this->mockHttpClient->get('health-check/service-status', Argument::cetera())->shouldBeCalled()->willThrow(new \RuntimeException());
+        $this->mockHttpClient->get('health-check/service', Argument::cetera())->shouldBeCalled()->willThrow(new \RuntimeException());
 
         $this->sut = new SiriusService(
             $this->mockHttpClient->reveal(),
