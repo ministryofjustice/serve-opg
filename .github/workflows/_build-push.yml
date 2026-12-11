@@ -45,8 +45,7 @@ jobs:
             APP_PORT_LOCAL_ENV: 9000
             CONTAINER: ${{ matrix.svc_name }}
         run: |
-          # Create composer and JS dependencies
-          docker compose run --rm app composer install --no-interaction
+          # Install JS dependencies
           docker compose run --rm --entrypoint "npm ci --ignore-scripts" npm
           docker compose run --rm --entrypoint "npm run build" npm
           # Build all apps

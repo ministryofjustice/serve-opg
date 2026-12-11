@@ -1,20 +1,23 @@
 <?php
 
-namespace tests\Common;
+declare(strict_types=1);
+
+namespace App\Tests\Common;
 
 use App\Common\BruteForceChecker;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class AttemptsStorageTest extends TestCase
 {
-    private $sut;
+    private BruteForceChecker $sut;
 
     public function setUp(): void
     {
         $this->sut = new BruteForceChecker();
     }
 
-    public static function hasToWaitProvider()
+    public static function hasToWaitProvider(): array
     {
         $attempts = [1, 2, 3, 4, 5, 6, 1001, 1002, 1003];
 
@@ -37,10 +40,8 @@ class AttemptsStorageTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider hasToWaitProvider
-     */
-    public function testHasToWait($attemptTimeStamps, $maxAttempts, $timeRange, $lockFor, $currentTime, $expectedWaitFor)
+    #[DataProvider('hasToWaitProvider')]
+    public function testHasToWait($attemptTimeStamps, $maxAttempts, $timeRange, $lockFor, $currentTime, $expectedWaitFor): void
     {
         $actual = $this->sut->hasToWait($attemptTimeStamps, $maxAttempts, $timeRange, $lockFor, $currentTime);
         $this->assertEquals($expectedWaitFor, $actual);

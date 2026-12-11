@@ -33,8 +33,7 @@ initialise: dependencies build up reset-fixtures ##@application Initialise and b
 build-up: build up reset-fixtures ##@application Builds and brings the app up in prod mode
 
 dependencies:
-	# Install composer, css and javascript dependencies
-	docker compose run --rm app composer install
+	# Install css and javascript dependencies
 	docker compose run --rm --entrypoint "npm install" npm
 	docker compose run --rm --entrypoint "npm run build-dev" npm
 

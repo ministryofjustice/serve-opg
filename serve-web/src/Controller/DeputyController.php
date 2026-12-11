@@ -13,7 +13,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 class DeputyController extends AbstractController
 {
@@ -37,7 +37,8 @@ class DeputyController extends AbstractController
 
         $deputy = new Deputy($order);
 
-        $deputyType = !empty($request->get('deputyType')) ? $request->get('deputyType') : null;
+        $deputyType = !empty($request->query->get('deputyType')) ? $request->query->get('deputyType') : null;
+        $deputy->setDeputyType($deputyType);
 
         $form = $this->createForm(DeputyForm::class, $deputy, ['deputyType' => $deputyType]);
         $form->handleRequest($request);

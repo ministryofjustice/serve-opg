@@ -1,6 +1,8 @@
 <?php
 
-namespace tests\Service;
+declare(strict_types=1);
+
+namespace App\Tests\Service;
 
 use App\Entity\Client;
 use App\Entity\Deputy;
@@ -21,11 +23,14 @@ use GuzzleHttp\Cookie\CookieJar;
 use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Psr7\Response;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
+use PHPUnit\Framework\MockObject\Stub;
 use Prophecy\Argument;
 use Prophecy\PhpUnit\ProphecyTrait;
 use Prophecy\Prophecy\ObjectProphecy;
 use Psr\Log\LoggerInterface;
 
+#[AllowMockObjectsWithoutExpectations]
 class SiriusServiceTest extends MockeryTestCase
 {
     use ProphecyTrait;
@@ -35,7 +40,7 @@ class SiriusServiceTest extends MockeryTestCase
     private S3Storage|ObjectProphecy $mockS3Storage;
     private LoggerInterface|ObjectProphecy $mockLogger;
     private SecretsManagerClient|ObjectProphecy $mockSecretsManager;
-    private EventBridgeClient|ObjectProphecy $mockEventBridge;
+    private EventBridgeClient|Stub $stubEventBridge;
 
     protected SiriusService $sut;
 
@@ -46,7 +51,7 @@ class SiriusServiceTest extends MockeryTestCase
         $this->mockS3Storage = $this->prophesize(S3Storage::class);
         $this->mockLogger = $this->prophesize(LoggerInterface::class);
         $this->mockSecretsManager = $this->prophesize(SecretsManagerClient::class);
-        $this->mockEventBridge = $this->prophesize(EventBridgeClient::class);
+        $this->stubEventBridge = $this->createStub(EventBridgeClient::class);
     }
 
     public function testPingSuccess(): void
@@ -57,7 +62,7 @@ class SiriusServiceTest extends MockeryTestCase
             $this->mockHttpClient->reveal(),
             null,
             null,
-            $this->mockEventBridge->reveal(),
+            $this->stubEventBridge,
             $this->mockLogger->reveal(),
             $this->mockEntityManager->reveal(),
             $this->mockS3Storage->reveal(),
@@ -75,7 +80,7 @@ class SiriusServiceTest extends MockeryTestCase
             $this->mockHttpClient->reveal(),
             null,
             null,
-            $this->mockEventBridge->reveal(),
+            $this->stubEventBridge,
             $this->mockLogger->reveal(),
             $this->mockEntityManager->reveal(),
             $this->mockS3Storage->reveal(),
@@ -165,7 +170,7 @@ class SiriusServiceTest extends MockeryTestCase
             $this->mockHttpClient->reveal(),
             null,
             null,
-            $this->mockEventBridge->reveal(),
+            $this->stubEventBridge,
             $this->mockLogger->reveal(),
             $this->mockEntityManager->reveal(),
             $this->mockS3Storage->reveal(),
@@ -203,13 +208,14 @@ class SiriusServiceTest extends MockeryTestCase
         $this->mockEntityManager->persist($order)->shouldBeCalled();
         $this->mockEntityManager->flush()->shouldBeCalled();
 
-        $this->mockEventBridge->putEvents(Argument::type('array'))->willReturn($eventBridgeResult->reveal());
+        $mockEventBridge = $this->prophesize(EventBridgeClient::class);
+        $mockEventBridge->putEvents(Argument::type('array'))->willReturn($eventBridgeResult->reveal());
 
         $this->sut = new SiriusService(
             $this->mockHttpClient->reveal(),
             null,
             null,
-            $this->mockEventBridge->reveal(),
+            $mockEventBridge->reveal(),
             $this->mockLogger->reveal(),
             $this->mockEntityManager->reveal(),
             $this->mockS3Storage->reveal(),
@@ -247,7 +253,8 @@ class SiriusServiceTest extends MockeryTestCase
             'message' => 'AWS error',
         ]);
 
-        $this->mockEventBridge->putEvents(Argument::type('array'))->willThrow($awsException);
+        $mockEventBridge = $this->prophesize(EventBridgeClient::class);
+        $mockEventBridge->putEvents(Argument::type('array'))->willThrow($awsException);
 
         $this->mockLogger->info(Argument::containingString('Sending PF Order 12345 via EventBridge'))->shouldBeCalled();
         $this->mockLogger->error(Argument::containingString('EventBridge exception: AWS error'))->shouldBeCalled();
@@ -259,7 +266,7 @@ class SiriusServiceTest extends MockeryTestCase
             $this->mockHttpClient->reveal(),
             null,
             null,
-            $this->mockEventBridge->reveal(),
+            $mockEventBridge->reveal(),
             $this->mockLogger->reveal(),
             $this->mockEntityManager->reveal(),
             $this->mockS3Storage->reveal(),

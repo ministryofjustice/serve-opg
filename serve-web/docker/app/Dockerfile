@@ -1,4 +1,4 @@
-FROM php:8.4.28-fpm-alpine3.24@sha256:1c3d5f8dd7f56ae38dfaf33934c7d5f326d5291b611df1e3ea18a332d8ef9407 AS php-base
+FROM php:8.4.28-fpm-alpine3.25@sha256:57e11f3282d8978c74629518f5cce25014e8bd9e82f5d3544ca331950b5573c5 AS php-base
 
 # TODO Remove temporary workaround until Alpine ships the patched package
 RUN apk update && apk add --upgrade "zlib=1.4-r0"
@@ -47,17 +47,22 @@ RUN apk add --no-cache fcgi
 #force upgrade packages
 RUN apk update && apk upgrade
 
-#COMPOSER
-RUN php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
-RUN php composer-setup.php --version=2.10.3
-RUN php -r "unlink('composer-setup.php');"
-RUN mv composer.phar /usr/local/bin/composer
-
 WORKDIR /var/www
 
-RUN mkdir -p tmp/screenshots
-
 COPY serve-web/ /var/www/
+
+RUN mkdir -p tmp/screenshots && \
+  rm -Rf /var/www/var/cache/* && \
+  rm -Rf /var/www/var/log/*
+
+#COMPOSER
+RUN cd /var/www && \
+  php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');" && \
+  php composer-setup.php --version=2.11.0 && \
+  php -r "unlink('composer-setup.php');" && \
+  chmod +x ./composer.phar && \
+  ./composer.phar install --no-interaction --optimize-autoloader && \
+  rm ./composer.phar
 
 COPY serve-web/docker/app/serve-opg.ini /usr/local/etc/php/conf.d/
 COPY serve-web/docker/app/www.conf /usr/local/etc/php-fpm.d/www.conf
