@@ -8,7 +8,7 @@ info:
     name: MIT
     url: https://opensource.org/licenses/MIT
 paths:
-  /health-check/service-status:
+  /health-check/service:
     summary: healthcheck
     description: >
       **NOTE** this endpoint is not guaranteed in the upstream contract, but is
