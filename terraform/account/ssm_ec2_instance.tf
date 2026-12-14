@@ -22,30 +22,6 @@ resource "aws_iam_role_policy_attachment" "ssm_core_policy_document" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
 }
 
-# Policy Document for EC2 Start/Stop
-data "aws_iam_policy_document" "start_ec2_instance" {
-  statement {
-    sid    = "AllowStartStopSpecificInstance"
-    effect = "Allow"
-    actions = [
-      "ec2:StartInstances",
-      "ec2:StopInstances",
-    ]
-    resources = [module.ssm_ec2_instance_data_access.ssm_instance_arn]
-  }
-}
-
-# Create and attach custom EC2 control policy
-resource "aws_iam_policy" "start_ec2_instance" {
-  name   = "data-access-ssm"
-  policy = data.aws_iam_policy_document.start_ec2_instance.json
-}
-
-resource "aws_iam_role_policy_attachment" "start_ec2_instance" {
-  role       = data.aws_iam_role.data_access.name
-  policy_arn = aws_iam_policy.start_ec2_instance.arn
-}
-
 data "aws_iam_policy_document" "data_access_database_password" {
   statement {
     sid    = "ReadDatabasePassword"
