@@ -8,12 +8,13 @@ use App\Entity\Document;
 use App\Entity\OrderPf;
 use App\TestHelpers\FileTestHelper;
 use App\TestHelpers\OrderTestHelper;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class DocumentTest extends TestCase
 {
-    /** @dataProvider docTypesProvider */
-    public function testIsWordDocument($fileLocation, $originalName, $mimeType, $expectedResult)
+    #[DataProvider('docTypesProvider')]
+    public function testIsWordDocument($fileLocation, $originalName, $mimeType, $expectedResult): void
     {
         $file = FileTestHelper::createUploadedFile($fileLocation, $originalName, $mimeType);
         $order = OrderTestHelper::generateOrder('2018-01-01', '2018-01-01', '123456', OrderPf::TYPE_PF);
@@ -22,8 +23,8 @@ class DocumentTest extends TestCase
         self::assertEquals($expectedResult, $document->isWordDocument());
     }
 
-    /** @dataProvider docTypesProvider */
-    public function testGetMimeType($fileLocation, $originalName, $mimeType)
+    #[DataProvider('docMimeTypesProvider')]
+    public function testGetMimeType($fileLocation, $originalName, $mimeType): void
     {
         $file = FileTestHelper::createUploadedFile($fileLocation, $originalName, $mimeType);
         $order = OrderTestHelper::generateOrder('2018-01-01', '2018-01-01', '123456', OrderPf::TYPE_PF);
@@ -32,7 +33,7 @@ class DocumentTest extends TestCase
         self::assertEquals($mimeType, $document->getMimeType());
     }
 
-    public function docTypesProvider()
+    public static function docTypesProvider(): array
     {
         return [
             'jpg' => ['/tests/TestData/test.jpg', 'test.jpg', 'image/jpeg', false],
@@ -43,7 +44,15 @@ class DocumentTest extends TestCase
         ];
     }
 
-    public function testGetMimeTypeNoFile()
+    public static function docMimeTypesProvider(): array
+    {
+        return array_map(
+            static fn (array $docType): array => array_slice($docType, 0, 3),
+            self::docTypesProvider(),
+        );
+    }
+
+    public function testGetMimeTypeNoFile(): void
     {
         $order = OrderTestHelper::generateOrder('2018-01-01', '2018-01-01', '123456', OrderPf::TYPE_PF);
         $document = new Document($order, Document::TYPE_COURT_ORDER);

@@ -36,7 +36,7 @@ class SpreadsheetServiceTest extends KernelTestCase
         $this->logger = $this->prophesize(LoggerInterface::class);
     }
 
-    public function testCsvImportFile()
+    public function testCsvImportFile(): void
     {
         $csvFilePath = 'tests/TestData/add_cases.csv';
 
@@ -114,7 +114,7 @@ class SpreadsheetServiceTest extends KernelTestCase
         $sut->importFile($uploadedFile);
     }
 
-    public function testXlsxImportFile()
+    public function testXlsxImportFile(): void
     {
         $csvFilePath = 'tests/TestData/add_cases.xlsx';
 
@@ -180,7 +180,7 @@ class SpreadsheetServiceTest extends KernelTestCase
         $sut->importFile($uploadedFile);
     }
 
-    public function testXlsxProcessingDeletionFile()
+    public function testXlsxProcessingDeletionFile(): void
     {
         $csvFilePath = 'tests/TestData/remove_cases.xlsx';
 

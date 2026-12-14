@@ -11,7 +11,7 @@ use Symfony\Component\Validator\Validation;
 
 class DeputyTest extends TestCase
 {
-    public function testDeputyBlankFields()
+    public function testDeputyBlankFields(): void
     {
         $timeNow = new \DateTime('now');
 
@@ -23,7 +23,7 @@ class DeputyTest extends TestCase
         $deputy->setAddressTown('');
         $deputy->setAddressPostcode('');
 
-        $validator = Validation::createValidatorBuilder()->enableAnnotationMapping(true)->getValidator();
+        $validator = Validation::createValidatorBuilder()->enableAttributeMapping()->getValidator();
         $errors = $validator->validate($deputy);
 
         $this->assertEquals(6, count($errors));

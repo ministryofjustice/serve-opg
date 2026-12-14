@@ -10,10 +10,11 @@ use App\TestHelpers\FileTestHelper;
 use App\TestHelpers\OrderTestHelper;
 use App\Tests\ApiWebTestCase;
 use Doctrine\ORM\EntityManager;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class ReportServiceTest extends ApiWebTestCase
 {
-    public function testGenerateLast4WeeksCsv()
+    public function testGenerateLast4WeeksCsv(): void
     {
         $expectedCaseRef = 'COURTREFERENCE1';
 
@@ -89,7 +90,7 @@ class ReportServiceTest extends ApiWebTestCase
     /**
      * Includes regression test for ensuring 1000 report limit bug is not re-introduced.
      */
-    public function testCsvLengthEqualsNumberOfCases()
+    public function testCsvLengthEqualsNumberOfCases(): void
     {
         $em = self::getEntityManager();
 
@@ -117,7 +118,7 @@ class ReportServiceTest extends ApiWebTestCase
         self::assertEquals(2000, $csvRows);
     }
 
-    public function testCsvOnlyReturnsCasesServedWithin4Weeks()
+    public function testCsvOnlyReturnsCasesServedWithin4Weeks(): void
     {
         $em = self::getEntityManager();
 
@@ -149,7 +150,7 @@ class ReportServiceTest extends ApiWebTestCase
         self::assertEquals(3, $csvRows);
     }
 
-    protected function numberOfOrdersDataProvider()
+    public static function numberOfOrdersDataProvider(): array
     {
         return [
             'tenOrders' => [10],
@@ -158,10 +159,8 @@ class ReportServiceTest extends ApiWebTestCase
         ];
     }
 
-    /**
-     * @dataProvider numberOfOrdersDataProvider
-     */
-    public function testReportsReturnsAllServedOrders($numberOfOrders)
+    #[DataProvider('numberOfOrdersDataProvider')]
+    public function testReportsReturnsAllServedOrders($numberOfOrders): void
     {
         $em = self::getEntityManager();
 
@@ -197,7 +196,7 @@ class ReportServiceTest extends ApiWebTestCase
     }
 
 
-    public function testReportsReturnsOnlyUniqueServedOrdersWithSameServedAtDates()
+    public function testReportsReturnsOnlyUniqueServedOrdersWithSameServedAtDates(): void
     {
         $em = self::getEntityManager();
 
@@ -222,7 +221,7 @@ class ReportServiceTest extends ApiWebTestCase
         self::assertEquals(1, $csvRows);
     }
 
-    public function testReportsReturnsOnlyUniqueServedOrdersWithDifferentServedAtDates()
+    public function testReportsReturnsOnlyUniqueServedOrdersWithDifferentServedAtDates(): void
     {
         $em = self::getEntityManager();
 
@@ -246,7 +245,7 @@ class ReportServiceTest extends ApiWebTestCase
 
         self::assertEquals(2, $csvRows);
     }
-    public function testReportsReturnsAllOrdersNotServed()
+    public function testReportsReturnsAllOrdersNotServed(): void
     {
         $em = self::getEntityManager();
 

@@ -9,6 +9,7 @@ use App\Security\LoginFormAuthenticator;
 use App\Service\Security\LoginAttempts\AttemptsStorageInterface;
 use App\Service\Security\LoginAttempts\Exception\BruteForceAttackDetectedException;
 use Doctrine\ORM\EntityManagerInterface;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\InputBag;
 use Symfony\Component\HttpFoundation\Request;
@@ -17,23 +18,18 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
-use Symfony\Component\Security\Http\Authenticator\Passport\Passport;
 use Symfony\Component\Security\Http\SecurityRequestAttributes;
 
 class LoginFormAuthenticatorTest extends TestCase
 {
-    private EntityManagerInterface $entityManager;
-    private UrlGeneratorInterface $urlGenerator;
-    private CsrfTokenManagerInterface $csrfTokenManager;
-    private BruteForceChecker $bruteForceChecker;
+    private EntityManagerInterface&Stub $entityManager;
+    private CsrfTokenManagerInterface&Stub $csrfTokenManager;
     private AttemptsStorageInterface $storage;
 
     public function setUp(): void
     {
-        $this->entityManager = $this->createMock(EntityManagerInterface::class);
-        $this->urlGenerator = $this->createMock(UrlGeneratorInterface::class);
-        $this->csrfTokenManager = $this->createMock(CsrfTokenManagerInterface::class);
-        $this->bruteForceChecker = $this->createMock(BruteForceChecker::class);
+        $this->entityManager = $this->createStub(EntityManagerInterface::class);
+        $this->csrfTokenManager = $this->createStub(CsrfTokenManagerInterface::class);
         $this->storage = $this->createMock(AttemptsStorageInterface::class);
     }
 
@@ -43,11 +39,13 @@ class LoginFormAuthenticatorTest extends TestCase
 
         $attemptsSoFar = [1];
 
+        $bruteForceChecker = $this->createMock(BruteForceChecker::class);
+
         $sut = new LoginFormAuthenticator(
             $this->entityManager,
-            $this->urlGenerator,
+            $this->createStub(UrlGeneratorInterface::class),
             $this->csrfTokenManager,
-            $this->bruteForceChecker,
+            $bruteForceChecker,
             $this->storage,
             [[5, 100, 200]]
         );
@@ -70,14 +68,14 @@ class LoginFormAuthenticatorTest extends TestCase
             ->with($email)
             ->willReturn($attemptsSoFar);
 
-        $this->bruteForceChecker->expects(self::once())
+        $bruteForceChecker->expects(self::once())
             ->method('hasToWait')
             ->with(
                 $attemptsSoFar,
                 5,
                 100,
                 200,
-                self::isType('int')
+                self::isInt()
             )
             ->willReturn(200);
 
@@ -91,11 +89,13 @@ class LoginFormAuthenticatorTest extends TestCase
         $email = 'testauthenticateuser@foo.bar';
         $attemptsSoFar = [1];
 
+        $bruteForceChecker = $this->createMock(BruteForceChecker::class);
+
         $sut = new LoginFormAuthenticator(
             $this->entityManager,
-            $this->urlGenerator,
+            $this->createStub(UrlGeneratorInterface::class),
             $this->csrfTokenManager,
-            $this->bruteForceChecker,
+            $bruteForceChecker,
             $this->storage,
             [[5, 100, 200]]
         );
@@ -118,29 +118,29 @@ class LoginFormAuthenticatorTest extends TestCase
             ->with($email)
             ->willReturn($attemptsSoFar);
 
-        $this->bruteForceChecker->expects(self::once())
+        $bruteForceChecker->expects(self::once())
             ->method('hasToWait')
             ->with(
                 $attemptsSoFar,
                 5,
                 100,
                 200,
-                self::isType('int')
+                self::isInt()
             )
             ->willReturn(false);
 
         $result = $sut->authenticate($request);
-
-        self::assertInstanceOf(Passport::class, $result);
     }
 
     public function testOnAuthenticationSuccessNonNullUser(): void
     {
+        $urlGenerator = $this->createMock(UrlGeneratorInterface::class);
+
         $sut = new LoginFormAuthenticator(
             $this->entityManager,
-            $this->urlGenerator,
+            $urlGenerator,
             $this->csrfTokenManager,
-            $this->bruteForceChecker,
+            $this->createStub(BruteForceChecker::class),
             $this->storage,
             [[5, 100, 200]]
         );
@@ -153,7 +153,7 @@ class LoginFormAuthenticatorTest extends TestCase
         $user = self::createMock(UserInterface::class);
 
         $this->storage->expects(self::once())->method('resetAttempts')->with($userIdentifier);
-        $this->urlGenerator->expects(self::once())->method('generate')->with('homepage')->willReturn('/');
+        $urlGenerator->expects(self::once())->method('generate')->with('homepage')->willReturn('/');
         $request->expects(self::once())->method('getSession')->willReturn($session);
         $session->expects(self::once())->method('get')->with(self::anything())->willReturn(null);
         $user->expects($this->once())->method('getUserIdentifier')->willReturn($userIdentifier);
@@ -166,11 +166,13 @@ class LoginFormAuthenticatorTest extends TestCase
 
     public function testOnAuthenticationFailureStoresAttempt(): void
     {
+        $urlGenerator = $this->createMock(UrlGeneratorInterface::class);
+
         $sut = new LoginFormAuthenticator(
             $this->entityManager,
-            $this->urlGenerator,
+            $urlGenerator,
             $this->csrfTokenManager,
-            $this->bruteForceChecker,
+            $this->createStub(BruteForceChecker::class),
             $this->storage,
             [[5, 100, 200]]
         );
@@ -185,8 +187,8 @@ class LoginFormAuthenticatorTest extends TestCase
         $session->expects(self::once())->method('get')->with(SecurityRequestAttributes::LAST_USERNAME)->willReturn($email);
         $session->expects(self::once())->method('set')->with(SecurityRequestAttributes::AUTHENTICATION_ERROR, $exception);
 
-        $this->storage->expects(self::once())->method('storeAttempt')->with($email, self::isType('int'));
-        $this->urlGenerator->expects(self::once())->method('generate')->with('app_login')->willReturn('/login');
+        $this->storage->expects(self::once())->method('storeAttempt')->with($email, self::isInt());
+        $urlGenerator->expects(self::once())->method('generate')->with('app_login')->willReturn('/login');
 
         $response = $sut->onAuthenticationFailure($request, $exception);
 

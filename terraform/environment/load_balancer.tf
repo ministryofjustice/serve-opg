@@ -97,3 +97,34 @@ resource "aws_security_group_rule" "front_elb_route53_health_in" {
   cidr_blocks       = local.route53_healthchecker_ips
   description       = "Route53 Healthcheck to Front LB"
 }
+
+resource "aws_lb_listener_rule" "front_maintenance" {
+  listener_arn = aws_lb_listener.frontend_listen.arn
+  priority     = 101 # Specifically set so that maintenance mode scripts can locate the correct rule to modify
+  action {
+    type = "redirect"
+
+    redirect {
+      host        = "maintenance.opg.service.justice.gov.uk"
+      path        = "/en-gb/serve-opg"
+      query       = ""
+      port        = "443"
+      protocol    = "HTTPS"
+      status_code = "HTTP_302"
+    }
+  }
+
+  condition {
+    path_pattern {
+      values = ["/maintenance"]
+    }
+  }
+
+  lifecycle {
+    ignore_changes = [
+      # Ignore changes to the condition as this is modified by a script
+      # when putting the service into maintenance mode.
+      condition,
+    ]
+  }
+}

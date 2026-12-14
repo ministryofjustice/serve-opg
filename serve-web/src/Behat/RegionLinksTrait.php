@@ -64,16 +64,18 @@ trait RegionLinksTrait
     /**
      * @Then I should see :text in the :region region
      */
-    public function iShouldSeeInTheRegion($text, $region): void
+    public function iShouldSeeInTheRegion($text, $regionName): void
     {
         // assert only one region is present
-        $regionCss = self::behatElementToCssSelector($region, 'region');
-        $found = count($this->getSession()->getPage()->findAll('css', $regionCss));
-        if ($found !== 1) {
-            throw new \RuntimeException("Can't assert text existing in region $region, $found found");
+        $regionCss = self::behatElementToCssSelector($regionName, 'region');
+
+        $region = $this->getSession()->getPage()->findAll('css', $regionCss);
+
+        if (count($region) !== 1) {
+            throw new \RuntimeException("Can't assert text existing in region $regionCss, ".count($region)." found");
         }
 
-        $this->assertSession()->elementTextContains('css', $regionCss, $text);
+        $this->assertElementContainsText($regionCss, $text);
     }
 
     /**

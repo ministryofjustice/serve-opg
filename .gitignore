@@ -22,11 +22,7 @@ localstack-data
 **/.terraform
 **/terraform.output.json
 terraform/**/builds
-
-###> symfony/phpunit-bridge ###
-.phpunit
-/phpunit.xml
-###< symfony/phpunit-bridge ###
+**/alerting.zip
 
 /features/screenshots/*
 /tests/artifacts/behat/*

@@ -3,14 +3,15 @@ Serve OPG uses PHPUnit and Behat to test the application
 
 ## Unit and Functional Testing
 Run php unit
+
 ```bash
-docker compose run --rm app bin/phpunit --verbose tests
+make unit-tests
 
 # specific test (if unique)
-docker compose run --rm app bin/phpunit --verbose tests --filter testHomePage
+docker compose run --rm app php ./vendor/bin/phpunit --filter testHomePage
 
 # specific test (if not unique)
-docker compose run --rm app bin/phpunit --verbose tests --filter testHomePage tests/Controller/IndexControllerTest.php
+docker compose run --rm app php ./vendor/bin/phpunit --filter testHomePage tests/Controller/IndexControllerTest.php
 
 # specific test using groups
 
@@ -26,12 +27,8 @@ public function testSomething()
 
 # Then run:
 
-docker compose run --rm app bin/phpunit --verbose tests --group failing
+docker compose run --rm app php ./vendor/bin/phpunit --group failing
 ```
-
-Or using the Makefile:
-
-`make phpunit-tests` - Runs the full suite of PHPUnit functional and unit tests - requires the app to be built and up before running
 
 ## Integration Testing
 ```bash

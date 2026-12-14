@@ -11,7 +11,6 @@ use App\Repository\OrderRepository;
 use App\Service\DocumentReaderService;
 use App\Service\OrderService;
 use App\Service\SiriusService;
-use App\TestHelpers\FileTestHelper;
 use App\TestHelpers\OrderTestHelper;
 use Doctrine\ORM\EntityManager;
 use Prophecy\PhpUnit\ProphecyTrait;
@@ -40,7 +39,7 @@ class OrderServiceTest extends WebTestCase
         $this->logger = $this->prophesize(LoggerInterface::class);
     }
 
-    public function testAvailabilitySuccess()
+    public function testAvailabilitySuccess(): void
     {
         $this->siriusService->ping()->shouldBeCalled()->willReturn(true);
         $sut = new OrderService(
@@ -53,7 +52,7 @@ class OrderServiceTest extends WebTestCase
         self::assertEquals(true, $sut->isAvailable());
     }
 
-    public function testAvailabilityFailure()
+    public function testAvailabilityFailure(): void
     {
         $this->siriusService->ping()->shouldBeCalled()->willReturn(false);
         $sut = new OrderService(
@@ -70,7 +69,7 @@ class OrderServiceTest extends WebTestCase
      * @throws NoMatchesFoundException
      * @throws WrongCaseNumberException
      */
-    public function testJointAndSeveralNewHw()
+    public function testJointAndSeveralNewHw(): void
     {
         $dehydratedOrder = OrderTestHelper::generateOrder('2018-08-01', '2018-08-10', '93559316', 'HW');
 
@@ -93,7 +92,7 @@ class OrderServiceTest extends WebTestCase
      * @throws NoMatchesFoundException
      * @throws WrongCaseNumberException
      */
-    public function testJointAndSeveralReplacementHw()
+    public function testJointAndSeveralReplacementHw(): void
     {
         $dehydratedOrder = OrderTestHelper::generateOrder('2018-08-01', '2018-08-10', '93559316', 'HW');
 
@@ -116,7 +115,7 @@ class OrderServiceTest extends WebTestCase
      * @throws NoMatchesFoundException
      * @throws WrongCaseNumberException
      */
-    public function testJointNewHw()
+    public function testJointNewHw(): void
     {
         $dehydratedOrder = OrderTestHelper::generateOrder('2018-08-01', '2018-08-10', '93559316', 'HW');
 
@@ -139,7 +138,7 @@ class OrderServiceTest extends WebTestCase
      * @throws NoMatchesFoundException
      * @throws WrongCaseNumberException
      */
-    public function testJointReplacementHw()
+    public function testJointReplacementHw(): void
     {
         $dehydratedOrder = OrderTestHelper::generateOrder('2018-08-01', '2018-08-10', '93559316', 'HW');
 
@@ -162,7 +161,7 @@ class OrderServiceTest extends WebTestCase
      * @throws NoMatchesFoundException
      * @throws WrongCaseNumberException
      */
-    public function testANewDeputyHw()
+    public function testANewDeputyHw(): void
     {
         $dehydratedOrder = OrderTestHelper::generateOrder('2018-08-01', '2018-08-10', '93559316', 'HW');
 
@@ -185,7 +184,7 @@ class OrderServiceTest extends WebTestCase
      * @throws NoMatchesFoundException
      * @throws WrongCaseNumberException
      */
-    public function testAReplacementDeputyHw()
+    public function testAReplacementDeputyHw(): void
     {
         $dehydratedOrder = OrderTestHelper::generateOrder('2018-08-01', '2018-08-10', '93559316', 'HW');
 
@@ -208,7 +207,7 @@ class OrderServiceTest extends WebTestCase
      * @throws NoMatchesFoundException
      * @throws WrongCaseNumberException
      */
-    public function testAnswerQuestionsFromTextOrderPf()
+    public function testAnswerQuestionsFromTextOrderPf(): void
     {
         $dehydratedOrder = OrderTestHelper::generateOrder('2018-08-01', '2018-08-10', '93559316', 'PF');
 
@@ -232,7 +231,7 @@ class OrderServiceTest extends WebTestCase
      * @throws NoMatchesFoundException
      * @throws WrongCaseNumberException
      */
-    public function testBondLevelBelowThreshold()
+    public function testBondLevelBelowThreshold(): void
     {
         $dehydratedOrder = OrderTestHelper::generateOrder('2018-08-01', '2018-08-10', '93559316', 'PF');
 
@@ -254,7 +253,7 @@ class OrderServiceTest extends WebTestCase
      * @throws NoMatchesFoundException
      * @throws WrongCaseNumberException
      */
-    public function testBondLevelBlank()
+    public function testBondLevelBlank(): void
     {
         $dehydratedOrder = OrderTestHelper::generateOrder('2018-08-01', '2018-08-10', '93559316', 'PF');
 
@@ -276,7 +275,7 @@ class OrderServiceTest extends WebTestCase
      * @throws NoMatchesFoundException
      * @throws WrongCaseNumberException
      */
-    public function testNoMatchesDoesNotUpdateOrder()
+    public function testNoMatchesDoesNotUpdateOrder(): void
     {
         $dehydratedOrder = OrderTestHelper::generateOrder('2018-08-01', '2018-08-10', '93559316', 'PF');
 
@@ -299,7 +298,7 @@ class OrderServiceTest extends WebTestCase
      * @throws NoMatchesFoundException
      * @throws WrongCaseNumberException
      */
-    public function testWrongCaseNumberException()
+    public function testWrongCaseNumberException(): void
     {
         self::expectExceptionObject(new WrongCaseNumberException());
         self::expectExceptionMessage('The case number in the document does not match the case number for this order. Please check the file and try again.');
@@ -344,7 +343,7 @@ class OrderServiceTest extends WebTestCase
     //        self::assertEquals('NEW_APPLICATION', $hydratedOrder->getSubType());
     //    }
 
-    public function testWontServeIfNotReady()
+    public function testWontServeIfNotReady(): void
     {
         /** @var Order+ObjectProphecy $order */
         $order = $this->prophesize(Order::class);
@@ -364,7 +363,7 @@ class OrderServiceTest extends WebTestCase
         $sut->serve($order->reveal());
     }
 
-    public function testWontServeIfSiriusUnavailable()
+    public function testWontServeIfSiriusUnavailable(): void
     {
         /** @var Order+ObjectProphecy $order */
         $order = $this->prophesize(Order::class);

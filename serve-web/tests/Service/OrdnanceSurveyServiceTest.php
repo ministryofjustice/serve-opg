@@ -1,6 +1,8 @@
 <?php
 
-namespace tests\Service;
+declare(strict_types=1);
+
+namespace App\Tests\Service;
 
 use App\Service\AddressLookup\OrdnanceSurvey;
 use GuzzleHttp\Client;
@@ -35,7 +37,7 @@ class OrdnanceSurveyServiceTest extends MockeryTestCase
     }
     // ------------------------------------------------------------------------------------
 
-    public function testHttpLookupUrl()
+    public function testHttpLookupUrl(): void
     {
         $postcode = 'SW1A2AA';
         $response = new Response(200, [], json_encode($this->bodyValid));
@@ -61,7 +63,7 @@ class OrdnanceSurveyServiceTest extends MockeryTestCase
         $this->ordnanceSurveyService->lookupPostcode($postcode);
     }
 
-    public function testInvalidHttpLookupResponseCode()
+    public function testInvalidHttpLookupResponseCode(): void
     {
         $postcode = 'SW1A 2AA';
         $response = new Response(500);
@@ -72,7 +74,7 @@ class OrdnanceSurveyServiceTest extends MockeryTestCase
         $this->ordnanceSurveyService->lookupPostcode($postcode);
     }
 
-    public function testInvalidHttpLookupResponseBody()
+    public function testInvalidHttpLookupResponseBody(): void
     {
         $postcode = 'SW1A 2AA';
         $response = new Response(200, [], json_encode($this->bodyInvalid));
@@ -83,7 +85,7 @@ class OrdnanceSurveyServiceTest extends MockeryTestCase
         $this->ordnanceSurveyService->lookupPostcode($postcode);
     }
 
-    public function testValidHttpLookupResponse()
+    public function testValidHttpLookupResponse(): void
     {
         $postcode = 'SW1A 2AA';
         $response = new Response(200, [], json_encode($this->bodyValid));

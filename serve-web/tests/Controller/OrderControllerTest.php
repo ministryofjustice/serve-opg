@@ -7,8 +7,9 @@ namespace App\Tests\Controller;
 use App\Entity\Order;
 use App\TestHelpers\FileTestHelper;
 use App\Tests\ApiWebTestCase;
+use Doctrine\ORM\Exception\ORMException;
 use Doctrine\ORM\OptimisticLockException;
-use Doctrine\ORM\ORMException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -27,7 +28,7 @@ class OrderControllerTest extends ApiWebTestCase
         $this->client = $client;
     }
 
-    public function testProcessOrderDocCaseNumberMismatch()
+    public function testProcessOrderDocCaseNumberMismatch(): void
     {
         $order = $this->createOrder(Order::TYPE_HW);
 
@@ -44,8 +45,8 @@ class OrderControllerTest extends ApiWebTestCase
         self::assertEquals(Response::HTTP_BAD_REQUEST, $this->client->getResponse()->getStatusCode());
     }
 
-    /** @dataProvider acceptedDocTypesProvider */
-    public function testProcessOrderDocAcceptedFilesNotWord($fileLocation, $originalName, $mimeType)
+    #[DataProvider('acceptedDocTypesProvider')]
+    public function testProcessOrderDocAcceptedFilesNotWord($fileLocation, $originalName, $mimeType): void
     {
         $order = $this->createOrder(Order::TYPE_HW);
 
@@ -59,7 +60,7 @@ class OrderControllerTest extends ApiWebTestCase
         self::assertJson($this->client->getResponse()->getContent());
     }
 
-    public function acceptedDocTypesProvider()
+    public static function acceptedDocTypesProvider(): array
     {
         return [
             'jpg' => ['/tests/TestData/test.jpg', 'test.jpg', 'image/jpeg'],
@@ -70,15 +71,14 @@ class OrderControllerTest extends ApiWebTestCase
     }
 
     /**
-     * @dataProvider partialExtractionProvider
-     *
      * @param string $orderType , the type of Order (HW or PF)
      * @param string $fileName  , the fixture filename to load
      *
      * @throws ORMException
      * @throws OptimisticLockException
      */
-    public function testProcessOrderDocPartialExtraction(string $orderType, string $fileName)
+    #[DataProvider('partialExtractionProvider')]
+    public function testProcessOrderDocPartialExtraction(string $orderType, string $fileName): void
     {
         $order = $this->createOrder($orderType);
 
@@ -96,7 +96,7 @@ class OrderControllerTest extends ApiWebTestCase
         self::assertJson($this->client->getResponse()->getContent());
     }
 
-    public function partialExtractionProvider()
+    public static function partialExtractionProvider(): array
     {
         return [
             'Missing SubType' => [
@@ -114,7 +114,7 @@ class OrderControllerTest extends ApiWebTestCase
         ];
     }
 
-    /** @dataProvider dataExtractionResultsProvider */
+    #[DataProvider('dataExtractionResultsProvider')]
     public function testConfirmOrderDetailsDataExtractionResults(
         $subTypeValue,
         $appointmentTypeValue,
@@ -122,7 +122,7 @@ class OrderControllerTest extends ApiWebTestCase
         $missingElementIds,
         $visibleElementId,
         $orderType,
-    ) {
+    ): void {
         $order = $this->createOrder($orderType);
         $order->setSubType($subTypeValue);
         $order->setAppointmentType($appointmentTypeValue);
@@ -142,7 +142,7 @@ class OrderControllerTest extends ApiWebTestCase
         self::assertStringContainsString($visibleElementId, $this->client->getResponse()->getContent());
     }
 
-    public function dataExtractionResultsProvider()
+    public static function dataExtractionResultsProvider(): array
     {
         return [
             'subType not extracted' => [
@@ -172,7 +172,7 @@ class OrderControllerTest extends ApiWebTestCase
         ];
     }
 
-    public function testConfirmOrderDetailsValidOrder()
+    public function testConfirmOrderDetailsValidOrder(): void
     {
         $order = $this->createOrder('PF');
         $order->setSubType(Order::SUBTYPE_NEW);

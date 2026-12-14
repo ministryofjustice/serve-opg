@@ -20,11 +20,6 @@ web/behat
 localstack-data
 .dd-*.sh
 
-###> symfony/phpunit-bridge ###
-.phpunit
-/phpunit.xml
-###< symfony/phpunit-bridge ###
-
 /features/screenshots/*
 /tests/artifacts/behat/*
 /tests/artifacts/phpunit/*
@@ -32,10 +27,6 @@ localstack-data
 /s3/
 /web/
 composer.phar
-###> phpunit/phpunit ###
-/phpunit.xml
-.phpunit.result.cache
-###< phpunit/phpunit ###
 
 ###> friends-of-behat/symfony-extension ###
 /behat.yml

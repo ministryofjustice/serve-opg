@@ -6,7 +6,7 @@ use App\Phpunit\Helpers\AbstractControllerTestCase;
 
 class IndexControllerTest extends AbstractControllerTestCase
 {
-    public function testHomePage()
+    public function testHomePage(): void
     {
         $this->client->request('GET', '/');
 

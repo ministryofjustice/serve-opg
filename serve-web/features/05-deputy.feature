@@ -8,10 +8,12 @@ Feature: deputy
     When I follow "add-deputy"
     And the url should match "order/\d+/deputy/add/deputy-type"
         # check form validation
-    And I fill in the following:
-      | deputyType | LAY |
+    And I select "LAY" from "deputyType"
     And I press "deputyType_saveAndContinue"
     And the url should match "order/\d+/deputy/add"
+    When I fill in the following:
+      | deputy_form_forename |  |
+      | deputy_form_surname  |  |
     And I press "deputy_form_saveAndContinue"
     Then the following fields should have an error:
       | deputy_form_forename |
@@ -22,8 +24,7 @@ Feature: deputy
     When I go to "/case"
     When I follow "order-93559316-HW"
     When I follow "add-deputy"
-    And I fill in the following:
-      | deputyType | LAY |
+    And I select "LAY" from "deputyType"
     And I press "deputyType_saveAndContinue"
     # check form validation
     When I fill in the following:

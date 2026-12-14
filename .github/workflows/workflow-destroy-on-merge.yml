@@ -50,7 +50,7 @@ jobs:
 
             - id: terraform_version
               name: get terraform version
-              uses: ministryofjustice/opg-github-actions/actions/terraform-version@69c6bcc3d42e3af5234f11b3a699216ac4396bf2 # v4.10.0
+              uses: ministryofjustice/opg-github-actions/actions/terraform-version@bec642d35dd1f72cd2986722b243be50aaf4bf8c # v4.10.1
               with:
                   terraform_directory: terraform/environment
 
@@ -59,7 +59,7 @@ jobs:
                   terraform_version: ${{ steps.terraform_version.outputs.version }}
                   terraform_wrapper: false
 
-            - uses: ministryofjustice/opg-github-actions/actions/github-deploy-key@ae37b9b322286123971417e82b665e56e9d6aa3f # v4.10.3
+            - uses: ministryofjustice/opg-github-actions/actions/github-deploy-key@4b7fc493a67f94cdd77a9246ee11fdadd0115554 # v4.10.4
               with:
                   deploy_key: ${{ secrets.SSH_PRIVATE_KEY_ALLOW_LIST_REPOSITORY }}
 

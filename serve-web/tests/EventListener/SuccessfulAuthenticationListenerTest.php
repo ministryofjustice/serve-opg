@@ -11,7 +11,7 @@ use Symfony\Component\Security\Core\Event\AuthenticationEvent;
 
 class SuccessfulAuthenticationListenerTest extends TestCase
 {
-    public function testGetSubscribedEvents()
+    public function testGetSubscribedEvents(): void
     {
         self::assertEquals(
             ['security.authentication.success' => 'updateLastLoginAt'],
@@ -19,7 +19,7 @@ class SuccessfulAuthenticationListenerTest extends TestCase
         );
     }
 
-    public function testUpdateLastLoginAt()
+    public function testUpdateLastLoginAt(): void
     {
         $expectedUserModel = new User('some@email.adress.com');
         $expectedUserModel->setLastLoginAt(new \DateTime());
