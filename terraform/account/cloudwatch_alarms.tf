@@ -11,6 +11,10 @@ data "aws_sns_topic" "slack_notification" {
   name = "serve-slack-notifications"
 }
 
+data "aws_sns_topic" "extended_support_alarms" {
+  name = "extended-support-sns-topic"
+}
+
 resource "aws_cloudwatch_metric_alarm" "nat_gateway_bytes_out" {
   for_each = toset(data.aws_nat_gateways.main.ids)
 
@@ -18,7 +22,7 @@ resource "aws_cloudwatch_metric_alarm" "nat_gateway_bytes_out" {
   alarm_description = "BytesOutToDestination for NAT Gateway ${each.key}"
 
   actions_enabled = true
-  alarm_actions   = [data.aws_sns_topic.slack_notification.arn]
+  alarm_actions   = [data.aws_sns_topic.slack_notification.arn, data.aws_sns_topic.extended_support_alarms.arn]
   ok_actions      = []
 
   namespace   = "AWS/NATGateway"
@@ -31,7 +35,7 @@ resource "aws_cloudwatch_metric_alarm" "nat_gateway_bytes_out" {
   }
 
   comparison_operator = "GreaterThanThreshold"
-  threshold           = 100000
+  threshold           = 1000000
 
   evaluation_periods  = 1
   datapoints_to_alarm = 1

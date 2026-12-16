@@ -138,3 +138,12 @@ data "aws_sns_topic" "slack_notification_global" {
   provider = aws.us-east-1
   name     = "serve-slack-notifications-global"
 }
+
+data "aws_sns_topic" "extended_support_alarms" {
+  name = "extended-support-sns-topic"
+}
+
+data "aws_sns_topic" "extended_support_alarms_global" {
+  provider = aws.us-east-1
+  name     = "extended-support-sns-topic"
+}

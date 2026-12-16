@@ -13,7 +13,7 @@ resource "aws_cloudwatch_metric_alarm" "ecs_frontend_high_cpu" {
   datapoints_to_alarm = 9
   treat_missing_data  = "notBreaching"
   actions_enabled     = local.account.resource_alarms_active
-  alarm_actions       = [data.aws_sns_topic.slack_notification.arn]
+  alarm_actions       = [data.aws_sns_topic.slack_notification.arn, data.aws_sns_topic.extended_support_alarms.arn]
   ok_actions          = [data.aws_sns_topic.slack_notification.arn]
   tags                = local.default_tags
 
@@ -36,7 +36,7 @@ resource "aws_cloudwatch_metric_alarm" "ecs_frontend_high_memory" {
   datapoints_to_alarm = 9
   treat_missing_data  = "notBreaching"
   actions_enabled     = local.account.resource_alarms_active
-  alarm_actions       = [data.aws_sns_topic.slack_notification.arn]
+  alarm_actions       = [data.aws_sns_topic.slack_notification.arn, data.aws_sns_topic.extended_support_alarms.arn]
   ok_actions          = [data.aws_sns_topic.slack_notification.arn]
   tags                = local.default_tags
 
@@ -63,7 +63,7 @@ resource "aws_cloudwatch_metric_alarm" "aurora_high_cpu" {
   datapoints_to_alarm = 9
   treat_missing_data  = "notBreaching"
   actions_enabled     = local.account.resource_alarms_active
-  alarm_actions       = [data.aws_sns_topic.slack_notification.arn]
+  alarm_actions       = [data.aws_sns_topic.slack_notification.arn, data.aws_sns_topic.extended_support_alarms.arn]
   ok_actions          = [data.aws_sns_topic.slack_notification.arn]
   tags                = local.default_tags
 
@@ -87,7 +87,7 @@ resource "aws_cloudwatch_metric_alarm" "aurora_high_acu" {
   datapoints_to_alarm = 9
   treat_missing_data  = "notBreaching"
   actions_enabled     = local.account.resource_alarms_active
-  alarm_actions       = [data.aws_sns_topic.slack_notification.arn]
+  alarm_actions       = [data.aws_sns_topic.slack_notification.arn, data.aws_sns_topic.extended_support_alarms.arn]
   ok_actions          = [data.aws_sns_topic.slack_notification.arn]
   tags                = local.default_tags
 
@@ -114,7 +114,7 @@ resource "aws_cloudwatch_metric_alarm" "aurora_unusual_throughput" {
   threshold           = 1
   treat_missing_data  = "notBreaching"
   actions_enabled     = local.account.resource_alarms_active
-  alarm_actions       = [data.aws_sns_topic.slack_notification.arn]
+  alarm_actions       = [data.aws_sns_topic.slack_notification.arn, data.aws_sns_topic.extended_support_alarms.arn]
   ok_actions          = [data.aws_sns_topic.slack_notification.arn]
   tags                = local.default_tags
 
@@ -183,7 +183,7 @@ resource "aws_cloudwatch_metric_alarm" "aurora_unusual_read_iops" {
   threshold           = 1
   treat_missing_data  = "notBreaching"
   actions_enabled     = local.account.resource_alarms_active
-  alarm_actions       = [data.aws_sns_topic.slack_notification.arn]
+  alarm_actions       = [data.aws_sns_topic.slack_notification.arn, data.aws_sns_topic.extended_support_alarms.arn]
   ok_actions          = [data.aws_sns_topic.slack_notification.arn]
   tags                = local.default_tags
 

@@ -10,7 +10,7 @@ resource "aws_cloudwatch_metric_alarm" "loadbalancer_response_time" {
   datapoints_to_alarm = 3
   evaluation_periods  = 3
   namespace           = "AWS/ApplicationELB"
-  alarm_actions       = [data.aws_sns_topic.slack_notification.arn]
+  alarm_actions       = [data.aws_sns_topic.slack_notification.arn, data.aws_sns_topic.extended_support_alarms.arn]
   ok_actions          = [data.aws_sns_topic.slack_notification.arn]
 
   dimensions = {
@@ -30,7 +30,7 @@ resource "aws_cloudwatch_metric_alarm" "loadbalancer_app_errors" {
   datapoints_to_alarm = 1
   evaluation_periods  = 1
   namespace           = "AWS/ApplicationELB"
-  alarm_actions       = [data.aws_sns_topic.slack_notification.arn]
+  alarm_actions       = [data.aws_sns_topic.slack_notification.arn, data.aws_sns_topic.extended_support_alarms.arn]
   ok_actions          = [data.aws_sns_topic.slack_notification.arn]
 
   dimensions = {
@@ -66,7 +66,7 @@ resource "aws_cloudwatch_metric_alarm" "availability_frontend" {
   period              = 60
   evaluation_periods  = 5
   namespace           = "AWS/Route53"
-  alarm_actions       = [data.aws_sns_topic.slack_notification_global.arn]
+  alarm_actions       = [data.aws_sns_topic.slack_notification_global.arn, data.aws_sns_topic.extended_support_alarms_global.arn]
   ok_actions          = [data.aws_sns_topic.slack_notification_global.arn]
   tags                = local.default_tags
 
@@ -99,7 +99,7 @@ resource "aws_cloudwatch_metric_alarm" "availability_service" {
   period              = 60
   evaluation_periods  = 5
   namespace           = "AWS/Route53"
-  alarm_actions       = [data.aws_sns_topic.slack_notification_global.arn]
+  alarm_actions       = [data.aws_sns_topic.slack_notification_global.arn, data.aws_sns_topic.extended_support_alarms_global.arn]
   ok_actions          = [data.aws_sns_topic.slack_notification_global.arn]
   tags                = local.default_tags
 
@@ -176,7 +176,7 @@ resource "aws_cloudwatch_metric_alarm" "sirius_login_errors" {
   threshold           = 1
   period              = 60
   namespace           = aws_cloudwatch_log_metric_filter.sirius_login_errors.metric_transformation[0].namespace
-  alarm_actions       = [data.aws_sns_topic.slack_notification.arn]
+  alarm_actions       = [data.aws_sns_topic.slack_notification.arn, data.aws_sns_topic.extended_support_alarms.arn]
   ok_actions          = [data.aws_sns_topic.slack_notification.arn]
   tags                = local.default_tags
 }
@@ -205,7 +205,7 @@ resource "aws_cloudwatch_metric_alarm" "sirius_unavailable_errors" {
   threshold           = 1
   period              = 60
   namespace           = aws_cloudwatch_log_metric_filter.sirius_unavailable_errors.metric_transformation[0].namespace
-  alarm_actions       = [data.aws_sns_topic.slack_notification.arn]
+  alarm_actions       = [data.aws_sns_topic.slack_notification.arn, data.aws_sns_topic.extended_support_alarms.arn]
   ok_actions          = [data.aws_sns_topic.slack_notification.arn]
   tags                = local.default_tags
 }
