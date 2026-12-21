@@ -7,8 +7,6 @@ namespace App\Tests\Controller;
 use App\Entity\Order;
 use App\TestHelpers\FileTestHelper;
 use App\Tests\ApiWebTestCase;
-use Doctrine\ORM\Exception\ORMException;
-use Doctrine\ORM\OptimisticLockException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Component\HttpFoundation\Request;
@@ -71,11 +69,8 @@ class OrderControllerTest extends ApiWebTestCase
     }
 
     /**
-     * @param string $orderType , the type of Order (HW or PF)
-     * @param string $fileName  , the fixture filename to load
-     *
-     * @throws ORMException
-     * @throws OptimisticLockException
+     * @param string $orderType the type of Order (HW or PF)
+     * @param string $fileName the fixture filename to load
      */
     #[DataProvider('partialExtractionProvider')]
     public function testProcessOrderDocPartialExtraction(string $orderType, string $fileName): void

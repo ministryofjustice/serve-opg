@@ -7,13 +7,18 @@ namespace App\Tests\Form;
 use App\Entity\Deputy;
 use App\Form\DeputyForm;
 use App\TestHelpers\OrderTestHelper;
-use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
+use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Form\Test\TypeTestCase;
 
-#[AllowMockObjectsWithoutExpectations]
 class DeputyFormTest extends TypeTestCase
 {
-    public function testSubmitValidData(): void
+    protected function setUp(): void
+    {
+        $this->dispatcher = $this->createStub(EventDispatcherInterface::class);
+        parent::setUp();
+    }
+
+    public function testSubmitValidData()
     {
         $timeNow = new \DateTime('now');
 

@@ -129,7 +129,7 @@ class LoginFormAuthenticatorTest extends TestCase
             )
             ->willReturn(false);
 
-        $result = $sut->authenticate($request);
+        $sut->authenticate($request);
     }
 
     public function testOnAuthenticationSuccessNonNullUser(): void

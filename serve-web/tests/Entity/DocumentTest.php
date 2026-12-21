@@ -24,7 +24,7 @@ class DocumentTest extends TestCase
     }
 
     #[DataProvider('docMimeTypesProvider')]
-    public function testGetMimeType($fileLocation, $originalName, $mimeType): void
+    public function testGetMimeType($fileLocation, $originalName, $mimeType)
     {
         $file = FileTestHelper::createUploadedFile($fileLocation, $originalName, $mimeType);
         $order = OrderTestHelper::generateOrder('2018-01-01', '2018-01-01', '123456', OrderPf::TYPE_PF);
@@ -52,7 +52,7 @@ class DocumentTest extends TestCase
         );
     }
 
-    public function testGetMimeTypeNoFile(): void
+    public function testGetMimeTypeNoFile()
     {
         $order = OrderTestHelper::generateOrder('2018-01-01', '2018-01-01', '123456', OrderPf::TYPE_PF);
         $document = new Document($order, Document::TYPE_COURT_ORDER);
