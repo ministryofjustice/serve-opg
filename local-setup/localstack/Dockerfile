@@ -1,6 +1,6 @@
-FROM localstack/localstack:4.7@sha256:12253acd9676770e9bd31cbfcf17c5ca6fd7fb5c0c62f3c46dd701f20304260c as localstack
-# Can't upgrade to 4.7 because of dynamodb changes that require types being set
-# This is handled by dependencies that need upgrading
+# LocalStack 4.7 drops DynamoDB updates that rely on the default PUT action.
+# The PHP SDK session writer relies on this behavior: https://github.com/aws/aws-sdk-php/issues/3182
+FROM localstack/localstack:4.6@sha256:5a97e0f9917a3f0d9630bb13b9d8ccf10cbe52f33252807d3b4e21418cc21348 as localstack
 
 COPY ./local-setup/localstack/localstack-init.sh /etc/localstack/init/ready.d/init-aws.sh
 COPY ./local-setup/localstack/healthcheck.sh /tmp/healthcheck.sh
