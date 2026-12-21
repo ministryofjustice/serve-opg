@@ -243,7 +243,7 @@ class SiriusServiceTest extends MockeryTestCase
         $order->setId(12345);
         $order->setHasAssetsAboveThreshold('yes');
 
-        $command = $this->createMock(CommandInterface::class);
+        $command = $this->createStub(CommandInterface::class);
         $request = new Request('POST', 'https://example.com');
 
         $awsException = new AwsException('AWS error', $command, [
@@ -274,7 +274,7 @@ class SiriusServiceTest extends MockeryTestCase
         );
 
         $this->expectException(AwsException::class);
-        $this->expectExceptionMessage('AWS error');
+        $this->expectExceptionMessageIsOrContains('AWS error');
 
         $this->sut->serveOrderViaEventBus($order);
     }

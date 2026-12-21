@@ -57,7 +57,7 @@ up-test: ##@application Brings the app up in test mode with profiler and xdebug 
 
 UNIT_TESTS := tests
 unit-tests: up-test ##@testing Requires the app to be built and up before running
-	docker compose -f docker-compose.yml -f docker-compose.test.yml run app php ./vendor/bin/phpunit --testdox $(UNIT_TESTS) $(args)
+	docker compose -f docker-compose.yml -f docker-compose.test.yml run app php -d memory_limit=512M ./vendor/bin/phpunit --testdox $(UNIT_TESTS) $(args)
 
 behat-tests: ##@testing Requires the app to be built and up before running
 	WITH_XDEBUG=0 docker compose -f docker-compose.yml -f docker-compose.e2e.yml build app web

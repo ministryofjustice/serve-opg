@@ -12,7 +12,7 @@ class PasswordProvider
         private readonly string $environmentName,
     ) {
         if ($this->environmentName === 'local') {
-            $endpoint = 'http://localstack:4566';
+            $endpoint = 'http://ministack:4566';
             $this->secrets = new SecretsManagerClient([
                 'region' => 'eu-west-1',
                 'version' => '2017-10-17',
