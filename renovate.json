@@ -92,12 +92,6 @@
       "minimumReleaseAge": "7 days"
     },
     {
-      "matchManagers": ["dockerfile"],
-      "matchFileNames": ["local-setup/localstack/Dockerfile"],
-      "matchPackageNames": ["localstack/localstack"],
-      "allowedVersions": "/^4\\.6(?:\\.\\d+)?$/"
-    },
-    {
       "matchManagers": ["composer"],
       "matchPackageNames": ["php"],
       "enabled": false

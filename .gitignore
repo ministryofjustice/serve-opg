@@ -17,7 +17,6 @@ bootstrap.php.cache
 **/*.key
 web/behat
 **/.DS_Store
-localstack-data
 .dd-*.sh
 **/.terraform
 **/terraform.output.json
