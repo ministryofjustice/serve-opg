@@ -1,7 +1,7 @@
 # ===== Application Loadbalancer Alarms =====
 resource "aws_cloudwatch_metric_alarm" "loadbalancer_response_time" {
   alarm_name          = "${local.environment}-response-time"
-  alarm_description   = "Serve high response times recorded on the loadbalancer"
+  alarm_description   = "Serve load balancer target response time has averaged at least 5 seconds for 15 minutes. Check ALB target response times and ECS service health."
   statistic           = "Average"
   metric_name         = "TargetResponseTime"
   comparison_operator = "GreaterThanOrEqualToThreshold"
@@ -21,7 +21,7 @@ resource "aws_cloudwatch_metric_alarm" "loadbalancer_response_time" {
 
 resource "aws_cloudwatch_metric_alarm" "loadbalancer_app_errors" {
   alarm_name          = "${local.environment}-5xx-errors"
-  alarm_description   = "Serve 5XX errors recorded on the loadbalancer"
+  alarm_description   = "Serve application targets returned more than one HTTP 5XX error in a minute. Check ALB metrics and application logs."
   statistic           = "Sum"
   metric_name         = "HTTPCode_Target_5XX_Count"
   comparison_operator = "GreaterThanThreshold"
@@ -57,7 +57,7 @@ resource "aws_route53_health_check" "availability_frontend" {
 resource "aws_cloudwatch_metric_alarm" "availability_frontend" {
   provider            = aws.us-east-1
   alarm_name          = "${local.environment}-availability-frontend"
-  alarm_description   = "Serve route53 health-checks for route /health-check have failed"
+  alarm_description   = "The Serve frontend Route 53 health check for /health-check has failed for 5 minutes. Check frontend availability and ECS target health."
   statistic           = "Minimum"
   metric_name         = "HealthCheckStatus"
   comparison_operator = "LessThanThreshold"
@@ -90,7 +90,7 @@ resource "aws_route53_health_check" "availability_service" {
 resource "aws_cloudwatch_metric_alarm" "availability_service" {
   provider            = aws.us-east-1
   alarm_name          = "${local.environment}-availability-service"
-  alarm_description   = "Serve route53 health-checks for route /health-check/service have failed"
+  alarm_description   = "The Serve Route 53 health check for /health-check/service has failed for 5 minutes. Check service health and application dependency logs."
   statistic           = "Minimum"
   metric_name         = "HealthCheckStatus"
   comparison_operator = "LessThanThreshold"
@@ -167,7 +167,7 @@ resource "aws_cloudwatch_log_metric_filter" "sirius_login_errors" {
 
 resource "aws_cloudwatch_metric_alarm" "sirius_login_errors" {
   alarm_name          = "${local.environment}-sirius-login-errors"
-  alarm_description   = "Serve unable to login to sirius! Check sirius authentication changes"
+  alarm_description   = "Serve failed to authenticate with Sirius. Check application logs and Sirius authentication."
   statistic           = "Sum"
   metric_name         = aws_cloudwatch_log_metric_filter.sirius_login_errors.metric_transformation[0].name
   comparison_operator = "GreaterThanOrEqualToThreshold"
@@ -196,7 +196,7 @@ resource "aws_cloudwatch_log_metric_filter" "sirius_unavailable_errors" {
 
 resource "aws_cloudwatch_metric_alarm" "sirius_unavailable_errors" {
   alarm_name          = "${local.environment}-serve-sirius-unavailable-errors"
-  alarm_description   = "Serve unable to contact sirius! Check sirius availability"
+  alarm_description   = "Serve could not contact Sirius. Check Sirius availability and application logs for connection errors."
   statistic           = "Sum"
   metric_name         = aws_cloudwatch_log_metric_filter.sirius_unavailable_errors.metric_transformation[0].name
   comparison_operator = "GreaterThanOrEqualToThreshold"

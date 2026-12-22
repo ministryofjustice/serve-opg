@@ -17,7 +17,7 @@ resource "aws_cloudwatch_log_metric_filter" "ecr_image_not_found" {
 
 resource "aws_cloudwatch_metric_alarm" "ecr_image_not_found" {
   alarm_name          = "cloudtrail-${local.account.name}-ecr-image-not-found"
-  alarm_description   = "Triggers when a Serve deployment or redeployment attempts to pull an ECR image tag that does not exist."
+  alarm_description   = "A Serve deployment attempted to pull an ECR image that does not exist. Check the deployment and image tag in ECR."
   comparison_operator = "GreaterThanOrEqualToThreshold"
   evaluation_periods  = 1
   datapoints_to_alarm = 1

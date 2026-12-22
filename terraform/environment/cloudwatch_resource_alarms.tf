@@ -2,7 +2,7 @@
 
 resource "aws_cloudwatch_metric_alarm" "ecs_frontend_high_cpu" {
   alarm_name          = "${local.environment}-frontend-high-cpu"
-  alarm_description   = "Serve frontend ECS CPU usage has remained at or above 85% for 45 minutes"
+  alarm_description   = "Serve frontend ECS CPU utilisation has been at least 85% for 45 minutes. Check ECS frontend service metrics and task logs."
   comparison_operator = "GreaterThanOrEqualToThreshold"
   metric_name         = "CPUUtilization"
   namespace           = "AWS/ECS"
@@ -25,7 +25,7 @@ resource "aws_cloudwatch_metric_alarm" "ecs_frontend_high_cpu" {
 
 resource "aws_cloudwatch_metric_alarm" "ecs_frontend_high_memory" {
   alarm_name          = "${local.environment}-frontend-high-memory"
-  alarm_description   = "Serve frontend ECS memory usage has remained at or above 85% for 45 minutes"
+  alarm_description   = "Serve frontend ECS memory utilisation has been at least 85% for 45 minutes. Check ECS frontend service metrics and task logs."
   comparison_operator = "GreaterThanOrEqualToThreshold"
   metric_name         = "MemoryUtilization"
   namespace           = "AWS/ECS"
@@ -52,7 +52,7 @@ resource "aws_cloudwatch_metric_alarm" "aurora_high_cpu" {
   count = local.account.rds_instance_count
 
   alarm_name          = "${aws_rds_cluster_instance.instances[count.index].identifier}-high-cpu"
-  alarm_description   = "Serve Aurora CPU usage has remained at or above 85% for 45 minutes"
+  alarm_description   = "Serve Aurora CPU utilisation has been at least 85% for 45 minutes. Check RDS database metrics and database workload."
   comparison_operator = "GreaterThanOrEqualToThreshold"
   metric_name         = "CPUUtilization"
   namespace           = "AWS/RDS"
@@ -76,7 +76,7 @@ resource "aws_cloudwatch_metric_alarm" "aurora_high_acu" {
   count = local.account.rds_instance_count
 
   alarm_name          = "${aws_rds_cluster_instance.instances[count.index].identifier}-high-acu"
-  alarm_description   = "Serve Aurora ACU usage has remained at or above 85% for 45 minutes"
+  alarm_description   = "Serve Aurora capacity utilisation has been at least 85% for 45 minutes. Check RDS capacity metrics and database workload."
   comparison_operator = "GreaterThanOrEqualToThreshold"
   metric_name         = "ACUUtilization"
   namespace           = "AWS/RDS"
@@ -107,7 +107,7 @@ resource "aws_cloudwatch_metric_alarm" "aurora_unusual_throughput" {
   count = local.account.rds_instance_count
 
   alarm_name          = "${aws_rds_cluster_instance.instances[count.index].identifier}-unusual-throughput"
-  alarm_description   = "Serve Aurora has experienced unusually high read or network transmit throughput for at least 10 minutes."
+  alarm_description   = "Serve Aurora read or network transmit throughput has exceeded its normal range and minimum threshold for 10 minutes. Check RDS metrics and investigate unusual database activity."
   comparison_operator = "GreaterThanOrEqualToThreshold"
   evaluation_periods  = 2
   datapoints_to_alarm = 2
@@ -176,7 +176,7 @@ resource "aws_cloudwatch_metric_alarm" "aurora_unusual_read_iops" {
   count = local.account.rds_instance_count
 
   alarm_name          = "${aws_rds_cluster_instance.instances[count.index].identifier}-unusual-read-iops"
-  alarm_description   = "Serve Aurora has experienced unusually high read IOPS for at least 10 minutes."
+  alarm_description   = "Serve Aurora read IOPS has exceeded its normal range and minimum threshold for 10 minutes. Check RDS metrics and investigate database read activity."
   comparison_operator = "GreaterThanOrEqualToThreshold"
   evaluation_periods  = 2
   datapoints_to_alarm = 2
