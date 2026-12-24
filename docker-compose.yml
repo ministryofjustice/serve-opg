@@ -91,7 +91,7 @@ services:
 
   # TODO - Work out why upgrades to prism break behat
   sirius-api:
-    image: stoplight/prism:4.5.0@sha256:d2b7e671674ff050f41c6edb00b46b33eb6384e534dc24245f388d38f81a702b
+    image: stoplight/prism:4.6.0@sha256:a9a36a8c78687baf9e9bdd34e1b5b00f9bb218fca4183e2dde9020722c649c47
     ports:
       - 4010:4010
     volumes:
@@ -135,7 +135,7 @@ services:
     restart: always
 
   npm:
-    image: node:26.13.0-alpine3.24@sha256:8996bb5821d62a8fd9bb27c1cb07462f3fdce6e47d640c6a881ead0b064ce216
+    image: node:26.13.1-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5
     environment:
       PATH: /node_modules/.bin:$PATH
     working_dir: /var/www
@@ -165,7 +165,7 @@ services:
       ENVIRONMENT_NAME: local
 
   qa:
-    image: jakzal/phpqa:1.126-php8.4-alpine@sha256:4d6afdcfee6e7b7a2bf63b7aa165b4625e4a19212034216b60ee5ca3abc7cf52
+    image: jakzal/phpqa:1.127-php8.4-alpine@sha256:b6f20b212744791680b920dc60e8947bf1a2ab272f8e20c323f794e4c143e981
     volumes:
       - ./serve-web:/var/www:ro
     working_dir: /var/www
