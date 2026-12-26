@@ -1,4 +1,4 @@
-FROM php:8.4.28-fpm-alpine3.25@sha256:57e11f3282d8978c74629518f5cce25014e8bd9e82f5d3544ca331950b5573c5
+FROM php:8.4.29-fpm-alpine3.25@sha256:d17ceb771c11fd5d5afa8c5a520224a0dc21fa9ed86800e5d7d0b5dd53305a8f
 
 ENV APP_DIR /var/www/app
 RUN mkdir -p $APP_DIR
